@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Migration Metadata</title>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 10px;
+      background: #f9f9f9;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px;
+      background: #6c5ce7;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h3>Migration Metadata</h3>
+
+  <label>Source System</label>
+  <input id="source" placeholder="legacy_cms" />
+
+  <label>Status</label>
+  <select id="status">
+    <option value="pending">Pending</option>
+    <option value="migrated">Migrated</option>
+    <option value="approved">Approved</option>
+  </select>
+
+  <button onclick="saveData()">Save</button>
+
+  <script src="https://unpkg.com/@contentstack/app-sdk"></script>
+  <script>
+    let sdk;
+
+    async function init() {
+      sdk = ContentstackAppSDK.init();
+      const fieldData = await sdk.location.Field.getData();
+      if (fieldData) {
+        document.getElementById("source").value = fieldData.source || "";
+        document.getElementById("status").value = fieldData.status || "pending";
+      }
+    }
+
+    async function saveData() {
+      const data = {
+        source: document.getElementById("source").value,
+        status: document.getElementById("status").value
+      };
+      await sdk.location.Field.setData(data);
+      alert("Saved!");
+    }
+
+    init();
+  </script>
+</body>
+</html>
